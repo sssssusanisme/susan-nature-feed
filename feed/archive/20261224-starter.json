@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "starter-emperor-penguin",
+  "created_at": "2026-12-24T09:00:00+08:00",
+  "display_days": 2,
+  "category": "动物 / 南极",
+  "emoji": "🐧",
+  "title": "南极的企鹅爸爸，会用脚孵蛋",
+  "summary": "皇帝企鹅爸爸把蛋放在脚背上，再用腹部的育儿囊盖住它。雌鸟出海觅食后，雄鸟会在南极冬季承担孵化任务，期间长时间不进食。",
+  "surprise": "它们会挤在一起形成“企鹅群聚”，并轮流移动位置来抵御寒风。",
+  "source_name": "Australian Antarctic Program",
+  "source_url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/breeding-cycle/",
+  "sources": [
+    {
+      "title": "Emperor penguin breeding cycle",
+      "publisher": "Australian Antarctic Program",
+      "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/breeding-cycle/"
+    },
+    {
+      "title": "Penguins",
+      "publisher": "Smithsonian Ocean",
+      "url": "https://ocean.si.edu/ocean-life/seabirds/penguins"
+    }
+  ],
+  "sticker_url": "",
+  "image_prompt": ""
+}
