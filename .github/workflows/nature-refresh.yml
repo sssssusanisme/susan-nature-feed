@@ -1,0 +1,52 @@
+name: Refresh Susan's Nature Corner
+
+on:
+  schedule:
+    # 09:17 Singapore time each day; Python only publishes after 48 hours.
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Generate a new issue immediately"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: susan-nature-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      FORCE_UPDATE: ${{ inputs.force || 'false' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade requests
+      - name: Generate nature note and sticker
+        run: python scripts/update_nature.py
+      - name: Publish updated feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed
+          if git diff --cached --quiet; then
+            echo "No feed update to publish."
+          else
+            git commit -m "Update Susan nature note"
+            git push
+          fi
